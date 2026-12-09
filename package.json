@@ -13,13 +13,15 @@
     "web"
   ],
   "scripts": {
-    "build": "node api.js && npm run build -w @remotty/shared && npm run build -w @remotty/server && npm run build -w @remotty/web",
-    "dev": "node api.js && npm run build -w @remotty/shared && concurrently -n server,web -c blue,green \"npm run dev -w @remotty/server\" \"npm run dev -w @remotty/web\"",
-    "start": "node api.js && npm run start -w @remotty/server",
+    "build": "node init && npm run build -w @remotty/shared && npm run build -w @remotty/server && npm run build -w @remotty/web",
+    "dev": "node init && npm run build -w @remotty/shared && concurrently -n server,web -c blue,green \"npm run dev -w @remotty/server\" \"npm run dev -w @remotty/web\"",
+    "start": "node init && npm run start -w @remotty/server",
     "typecheck": "npm run build -w @remotty/shared && npm run typecheck -w @remotty/server && npm run typecheck -w @remotty/web",
     "smoke:questions": "node scripts/smoke-questions.mjs"
   },
   "devDependencies": {
-    "concurrently": "^9.1.0"
+    "concurrently": "^9.1.0",
+    "dotenv": "^8.2.0",
+    "node-fetch": "^3.3.2"
   }
 }
