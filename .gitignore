@@ -10,8 +10,6 @@ data/
 data-smoke/
 
 # Environment / secrets
-.env
-.env.*
 
 # Logs
 *.log
@@ -24,3 +22,4 @@ Thumbs.db
 .idea/
 .claude/
 .gitignore
+config.bat
